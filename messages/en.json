@@ -1,0 +1,54 @@
+{
+  "app": {
+    "title": "Mausam Sathi",
+    "description": "Get current weather and forecasts for any city worldwide"
+  },
+  "search": {
+    "placeholder": "Enter city name (e.g., New York, London, Tokyo)",
+    "button": "Search",
+    "loading": "Searching...",
+    "error": {
+      "cityNotFound": "City not found. Please check the spelling and try again.",
+      "invalidApiKey": "Invalid API key. Please check your WeatherAPI.com API key.",
+      "networkError": "Failed to fetch weather data. Please try again later.",
+      "unexpectedError": "An unexpected error occurred"
+    }
+  },
+  "weather": {
+    "current": {
+      "location": "Location",
+      "temperature": "Temperature",
+      "condition": "Condition",
+      "feelsLike": "Feels like",
+      "humidity": "Humidity",
+      "windSpeed": "Wind Speed",
+      "visibility": "Visibility",
+      "pressure": "Pressure",
+      "uvIndex": "UV Index",
+      "uvLevels": {
+        "low": "Low",
+        "moderate": "Moderate",
+        "high": "High",
+        "veryHigh": "Very High",
+        "extreme": "Extreme"
+      }
+    },
+    "forecast": {
+      "title": "5-Day Forecast",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "humidity": "Humidity"
+    },
+    "welcome": {
+      "title": "Welcome to Weather App",
+      "description": "Search for any city worldwide to get current weather and forecasts",
+      "poweredBy": "Powered by WeatherAPI.com"
+    }
+  },
+  "units": {
+    "temperature": "°F",
+    "windSpeed": "mph",
+    "visibility": "mi",
+    "pressure": "in"
+  }
+}

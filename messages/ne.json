@@ -1,0 +1,54 @@
+{
+  "app": {
+    "title": "मौसम साथी",
+    "description": "कुनै पनि शहरको हालको मौसम र पूर्वानुमान प्राप्त गर्नुहोस्"
+  },
+  "search": {
+    "placeholder": "शहरको नाम प्रविष्ट गर्नुहोस् (उदाहरण: काठमाडौँ, दिल्ली, टोकियो)",
+    "button": "खोज्नुहोस्",
+    "loading": "खोज्दै...",
+    "error": {
+      "cityNotFound": "शहर फेला परेन। कृपया हिज्जे जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
+      "invalidApiKey": "अवैध API कुञ्जी। कृपया आफ्नो WeatherAPI.com API कुञ्जी जाँच गर्नुहोस्।",
+      "networkError": "मौसम डेटा प्राप्त गर्न असफल भयो। कृपया फेरि प्रयास गर्नुहोस्।",
+      "unexpectedError": "अनपेक्षित त्रुटि भयो"
+    }
+  },
+  "weather": {
+    "current": {
+      "location": "स्थान",
+      "temperature": "तापक्रम",
+      "condition": "अवस्था",
+      "feelsLike": "महसुस हुन्छ",
+      "humidity": "आर्द्रता",
+      "windSpeed": "हावाको गति",
+      "visibility": "दृश्यता",
+      "pressure": "दबाव",
+      "uvIndex": "यूभी सूचकांक",
+      "uvLevels": {
+        "low": "कम",
+        "moderate": "मध्यम",
+        "high": "उच्च",
+        "veryHigh": "धेरै उच्च",
+        "extreme": "अत्यधिक"
+      }
+    },
+    "forecast": {
+      "title": "५ दिनको पूर्वानुमान",
+      "today": "आज",
+      "tomorrow": "भोलि",
+      "humidity": "आर्द्रता"
+    },
+    "welcome": {
+      "title": "मौसम साथीमा स्वागत छ",
+      "description": "हालको मौसम र पूर्वानुमान प्राप्त गर्न विश्वभरका कुनै पनि शहर खोज्नुहोस्",
+      "poweredBy": "WeatherAPI.com द्वारा संचालित"
+    }
+  },
+  "units": {
+    "temperature": "°F",
+    "windSpeed": "माइल/घण्टा",
+    "visibility": "माइल",
+    "pressure": "इन्च"
+  }
+}

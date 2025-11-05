@@ -3,6 +3,7 @@
 import type React from "react"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { Search, MapPin, Droplets, Wind, Eye, Gauge, Sun, Cloud, CloudRain, CloudSnow, Thermometer } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -88,6 +89,7 @@ const WeatherIcon = ({ iconCode, condition, size = 48 }: { iconCode?: string; co
 }
 
 export default function WeatherApp() {
+  const t = useTranslations()
   const [searchQuery, setSearchQuery] = useState("")
   const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
   const [loading, setLoading] = useState(false)
@@ -105,11 +107,11 @@ export default function WeatherApp() {
 
       if (!response.ok) {
         if (response.status === 400) {
-          throw new Error("City not found. Please check the spelling and try again.")
+          throw new Error(t("search.error.cityNotFound"))
         } else if (response.status === 401 || response.status === 403) {
-          throw new Error("Invalid API key. Please check your WeatherAPI.com API key.")
+          throw new Error(t("search.error.invalidApiKey"))
         } else {
-          throw new Error("Failed to fetch weather data. Please try again later.")
+          throw new Error(t("search.error.networkError"))
         }
       }
 
@@ -119,7 +121,7 @@ export default function WeatherApp() {
       const dailyForecasts: ForecastDay[] = data.forecast.forecastday.map((day: any, index: number) => {
         const date = new Date(day.date)
         const dayName =
-          index === 0 ? "Today" : index === 1 ? "Tomorrow" : date.toLocaleDateString("en-US", { weekday: "long" })
+          index === 0 ? t("weather.forecast.today") : index === 1 ? t("weather.forecast.tomorrow") : date.toLocaleDateString("en-US", { weekday: "long" })
 
         return {
           date: day.date,
@@ -153,7 +155,7 @@ export default function WeatherApp() {
       if (error instanceof Error) {
         throw error
       }
-      throw new Error("Failed to fetch weather data. Please try again later.")
+      throw new Error(t("search.error.networkError"))
     }
   }
 
@@ -169,7 +171,7 @@ export default function WeatherApp() {
       setWeatherData(data)
       setError("")
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An unexpected error occurred")
+      setError(err instanceof Error ? err.message : t("search.error.unexpectedError"))
       setWeatherData(null)
     } finally {
       setLoading(false)
@@ -185,19 +187,19 @@ export default function WeatherApp() {
   }
 
   const getUVIndexLabel = (uvIndex: number) => {
-    if (uvIndex <= 2) return "Low"
-    if (uvIndex <= 5) return "Moderate"
-    if (uvIndex <= 7) return "High"
-    if (uvIndex <= 10) return "Very High"
-    return "Extreme"
+    if (uvIndex <= 2) return t("weather.current.uvLevels.low")
+    if (uvIndex <= 5) return t("weather.current.uvLevels.moderate")
+    if (uvIndex <= 7) return t("weather.current.uvLevels.high")
+    if (uvIndex <= 10) return t("weather.current.uvLevels.veryHigh")
+    return t("weather.current.uvLevels.extreme")
   }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 p-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Weather App</h1>
-          <p className="text-blue-100">Get current weather and forecasts for any city worldwide</p>
+          <h1 className="text-4xl font-bold text-white mb-2">{t("app.title")}</h1>
+          <p className="text-blue-100">{t("app.description")}</p>
         </div>
 
         {/* Search Form */}
@@ -208,14 +210,14 @@ export default function WeatherApp() {
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
                 <Input
                   type="text"
-                  placeholder="Enter city name (e.g., New York, London, Tokyo)"
+                  placeholder={t("search.placeholder")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-10"
                 />
               </div>
               <Button type="submit" disabled={loading}>
-                {loading ? "Searching..." : "Search"}
+                {loading ? t("search.loading") : t("search.button")}
               </Button>
             </form>
             {error && (
@@ -245,7 +247,7 @@ export default function WeatherApp() {
                       <div className="text-lg text-gray-600 capitalize">{weatherData.description}</div>
                       <div className="text-sm text-gray-500 mt-1 flex items-center gap-1">
                         <Thermometer className="h-3 w-3" />
-                        Feels like {weatherData.feelsLike}°F
+                        {t("weather.current.feelsLike")} {weatherData.feelsLike}{t("units.temperature")}
                       </div>
                     </div>
                   </div>
@@ -254,29 +256,29 @@ export default function WeatherApp() {
                     <div className="flex items-center gap-2">
                       <Droplets className="h-4 w-4 text-blue-500" />
                       <div>
-                        <div className="text-sm text-gray-500">Humidity</div>
+                        <div className="text-sm text-gray-500">{t("weather.current.humidity")}</div>
                         <div className="font-semibold">{weatherData.humidity}%</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <Wind className="h-4 w-4 text-gray-500" />
                       <div>
-                        <div className="text-sm text-gray-500">Wind Speed</div>
-                        <div className="font-semibold">{weatherData.windSpeed} mph</div>
+                        <div className="text-sm text-gray-500">{t("weather.current.windSpeed")}</div>
+                        <div className="font-semibold">{weatherData.windSpeed} {t("units.windSpeed")}</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <Eye className="h-4 w-4 text-gray-500" />
                       <div>
-                        <div className="text-sm text-gray-500">Visibility</div>
-                        <div className="font-semibold">{weatherData.visibility} mi</div>
+                        <div className="text-sm text-gray-500">{t("weather.current.visibility")}</div>
+                        <div className="font-semibold">{weatherData.visibility} {t("units.visibility")}</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <Gauge className="h-4 w-4 text-gray-500" />
                       <div>
-                        <div className="text-sm text-gray-500">Pressure</div>
-                        <div className="font-semibold">{weatherData.pressure.toFixed(2)} in</div>
+                        <div className="text-sm text-gray-500">{t("weather.current.pressure")}</div>
+                        <div className="font-semibold">{weatherData.pressure.toFixed(2)} {t("units.pressure")}</div>
                       </div>
                     </div>
                   </div>
@@ -285,7 +287,7 @@ export default function WeatherApp() {
                 {weatherData.uvIndex > 0 && (
                   <div className="mt-4 flex items-center gap-2">
                     <Sun className="h-4 w-4 text-yellow-500" />
-                    <span className="text-sm text-gray-500">UV Index:</span>
+                    <span className="text-sm text-gray-500">{t("weather.current.uvIndex")}:</span>
                     <Badge className={`${getUVIndexColor(weatherData.uvIndex)} text-white`}>
                       {weatherData.uvIndex} - {getUVIndexLabel(weatherData.uvIndex)}
                     </Badge>
@@ -297,7 +299,7 @@ export default function WeatherApp() {
             {/* 5-Day Forecast */}
             <Card>
               <CardHeader>
-                <CardTitle>5-Day Forecast</CardTitle>
+                <CardTitle>{t("weather.forecast.title")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -318,7 +320,7 @@ export default function WeatherApp() {
                       <div className="text-xs text-gray-500">
                         <div className="flex items-center justify-center gap-1">
                           <Droplets className="h-3 w-3" />
-                          {day.humidity}%
+                          {day.humidity}% {t("weather.forecast.humidity")}
                         </div>
                       </div>
                     </div>
@@ -333,9 +335,9 @@ export default function WeatherApp() {
           <Card>
             <CardContent className="p-12 text-center">
               <WeatherIcon condition="sunny" size={64} />
-              <h3 className="text-xl font-semibold mt-4 mb-2">Welcome to Weather App</h3>
-              <p className="text-gray-600">Search for any city worldwide to get current weather and forecasts</p>
-              <p className="text-sm text-gray-500 mt-2">Powered by WeatherAPI.com</p>
+              <h3 className="text-xl font-semibold mt-4 mb-2">{t("weather.welcome.title")}</h3>
+              <p className="text-gray-600">{t("weather.welcome.description")}</p>
+              <p className="text-sm text-gray-500 mt-2">{t("weather.welcome.poweredBy")}</p>
             </CardContent>
           </Card>
         )}

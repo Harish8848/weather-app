@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { LanguageToggle } from "@/components/language-toggle"
 
 interface WeatherData {
   location: string
@@ -198,6 +199,9 @@ export default function WeatherApp() {
     <div className="min-h-screen bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 p-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
+          <div className="flex justify-center mb-4">
+            <LanguageToggle />
+          </div>
           <h1 className="text-4xl font-bold text-white mb-2">{t("app.title")}</h1>
           <p className="text-blue-100">{t("app.description")}</p>
         </div>

@@ -1,13 +1,6 @@
-# Weather App i18n Setup TODO
+# Fix Next.js Router and i18n Errors
 
-## Tasks
-- [x] Install next-intl dependency
-- [x] Configure next.config.mjs for i18n with English and Nepali locales
-- [x] Create middleware.ts for locale detection and routing
-- [x] Create messages/en.json with English translations
-- [x] Create messages/ne.json with Nepali translations
-- [x] Move app/page.tsx to app/[locale]/page.tsx
-- [x] Update app/layout.tsx to support i18n
-- [x] Update the page component to use useTranslations hook
-- [x] Run npm install after adding dependency
-- [x] Test the app with /en and /ne routes
+- [x] Update components/language-toggle.tsx to use next-intl hooks (useRouter, usePathname, useLocale from 'next-intl/client')
+- [x] Simplify toggle logic in LanguageToggle
+- [x] Update i18n/request.ts to default locale to 'en' if undefined
+- [ ] Test the app after changes
